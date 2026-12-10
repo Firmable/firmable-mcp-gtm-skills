@@ -71,7 +71,7 @@ for (const [plugin, g] of Object.entries(groups)) {
     JSON.stringify({ name: plugin, version: "1.0.0", description: g.description,
       author: { name: "Firmable" },
       homepage: "https://developer.firmable.ai/marketplace",
-      repository: "https://github.com/Firmable/gtm-skills",
+      repository: "https://github.com/Firmable/firmable-mcp-gtm-skills",
       license: "MIT",
     }, null, 2) + "\n",
   );

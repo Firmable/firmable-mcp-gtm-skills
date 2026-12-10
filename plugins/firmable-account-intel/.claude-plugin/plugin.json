@@ -6,6 +6,6 @@
     "name": "Firmable"
   },
   "homepage": "https://developer.firmable.ai/marketplace",
-  "repository": "https://github.com/Firmable/gtm-skills",
+  "repository": "https://github.com/Firmable/firmable-mcp-gtm-skills",
   "license": "MIT"
 }
