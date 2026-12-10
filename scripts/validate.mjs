@@ -41,6 +41,18 @@ for (const entry of marketplace?.plugins ?? []) {
   }
 }
 
+// Plugin folders on disk that no marketplace entry points at.
+const pluginsRoot = path.join(root, "plugins");
+if (isDir(pluginsRoot)) {
+  const listed = new Set(pluginDirs);
+  for (const dir of fs.readdirSync(pluginsRoot).sort()) {
+    const full = path.join(pluginsRoot, dir);
+    if (isDir(full) && !listed.has(full)) {
+      bad(`${rel(full)}: plugin folder has no entry in marketplace.json`);
+    }
+  }
+}
+
 // 2. Every SKILL.md on disk.
 const skillFiles = [];
 for (const pdir of pluginDirs) {
@@ -54,13 +66,13 @@ for (const pdir of pluginDirs) {
       continue;
     }
     skillFiles.push(file);
-    const m = fs.readFileSync(file, "utf8").match(/^---\n([\s\S]*?)\n---/);
+    const m = fs.readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
     if (!m) {
       bad(`${rel(file)}: no frontmatter`);
       continue;
     }
     const fm = {};
-    for (const line of m[1].split("\n")) {
+    for (const line of m[1].split(/\r?\n/)) {
       const i = line.indexOf(":");
       if (i > 0) fm[line.slice(0, i).trim()] = line.slice(i + 1).trim();
     }
