@@ -18,12 +18,20 @@ The {{SKILL_COUNT}} GTM skills published on the [Firmable developer marketplace]
 - [Use the skills in other tools](#use-the-skills-in-other-tools)
 - [Repository layout](#repository-layout)
 - [Keeping the repo in sync](#keeping-the-repo-in-sync)
+- [Contributing](#contributing)
 - [Links](#links)
 - [License](#license)
 
 ## Get started in three steps
 
 1. **Connect the Firmable MCP.** In Claude, open Settings, then Connectors, and add a custom connector named Firmable with the URL `https://agents.firmable.com/developer/mcp`. Sign in with OAuth, or send a developer key as the header `Authorization: Bearer <your key>`. Keys are free at [platform.firmable.com](https://platform.firmable.com/sign-up). Other tools, such as ChatGPT and Cursor, are covered on the [Firmable MCP page](https://developer.firmable.ai/products/mcp#setup).
+
+   The skills do nothing useful until the MCP is connected. Claude and developer tools need an MCP URL and Client ID. Setup guides:
+
+   - [Claude](https://docs.firmable.com/mcp/claude)
+   - [Developer tools](https://docs.firmable.com/mcp/developer-tools) (Cursor, Claude Code, Windsurf, Codex)
+   - [Where to find the MCP URL and Client ID](https://docs.firmable.com/mcp/credentials)
+
 2. **Add the marketplace in Claude Code.** For any other tool, skip to [Use the skills in other tools](#use-the-skills-in-other-tools).
 
    ```
@@ -103,18 +111,23 @@ Credit prices are on the [Firmable credits page](https://docs.firmable.com/devel
 
 ```text
 gtm-skills/
+├── .github/
+│   └── workflows/
+│       └── validate.yml           CI: runs scripts/validate.mjs on pull requests and pushes to main
 ├── .claude-plugin/
 │   └── marketplace.json           marketplace manifest: firmable-gtm-skills and its four plugins
 ├── plugins/
 │   └── <plugin>/
 │       ├── .claude-plugin/
-│       │   └── plugin.json        plugin name, version and description
+│       │   └── plugin.json        plugin name, version, description, homepage, repository and license
 │       └── skills/<skill>/
 │           └── SKILL.md           frontmatter (name, description) and the workflow
 ├── scripts/
 │   ├── build-from-site.mjs        regenerates plugins, marketplace.json and this README
-│   └── readme.template.md         the README text, with placeholders for the generated tables
+│   ├── readme.template.md         the README text, with placeholders for the generated tables
+│   └── validate.mjs               checks that layout, manifests, skills and the README table agree
 ├── assets/banner.png              README banner
+├── CONTRIBUTING.md                what is generated and where to change it
 ├── LICENSE                        MIT license
 └── README.md                      generated, do not edit by hand
 ```
@@ -127,7 +140,11 @@ The skill text is generated from `content/marketplace/items` in [Firmable/firmab
 node scripts/build-from-site.mjs <firmable-developer>/content/marketplace/items .
 ```
 
-The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md`. It stops if a skill is missing from a plugin group or the total is not {{SKILL_COUNT}}. To change the README wording, edit `scripts/readme.template.md`, not `README.md`.
+The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md`. It stops if a skill is missing from a plugin group or a group names a skill that is not in the items directory. To change the README wording, edit `scripts/readme.template.md`, not `README.md`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for which files are generated, where to propose a change to a skill, and what belongs in this repo.
 
 ## Links
 

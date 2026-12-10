@@ -4,5 +4,8 @@
   "description": "Get Firmable lists CRM-ready: find gaps, check readiness and prepare a clean push.",
   "author": {
     "name": "Firmable"
-  }
+  },
+  "homepage": "https://developer.firmable.ai/marketplace",
+  "repository": "https://github.com/Firmable/firmable-mcp-gtm-skills",
+  "license": "MIT"
 }

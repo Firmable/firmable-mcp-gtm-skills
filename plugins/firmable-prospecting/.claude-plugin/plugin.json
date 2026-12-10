@@ -4,5 +4,8 @@
   "description": "Find and reach the right accounts and people: lookalikes, ABM lists, hiring signals, contact recommendations and personalised outreach.",
   "author": {
     "name": "Firmable"
-  }
+  },
+  "homepage": "https://developer.firmable.ai/marketplace",
+  "repository": "https://github.com/Firmable/firmable-mcp-gtm-skills",
+  "license": "MIT"
 }

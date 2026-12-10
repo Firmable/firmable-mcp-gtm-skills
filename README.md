@@ -18,12 +18,20 @@ The 22 GTM skills published on the [Firmable developer marketplace](https://deve
 - [Use the skills in other tools](#use-the-skills-in-other-tools)
 - [Repository layout](#repository-layout)
 - [Keeping the repo in sync](#keeping-the-repo-in-sync)
+- [Contributing](#contributing)
 - [Links](#links)
 - [License](#license)
 
 ## Get started in three steps
 
 1. **Connect the Firmable MCP.** In Claude, open Settings, then Connectors, and add a custom connector named Firmable with the URL `https://agents.firmable.com/developer/mcp`. Sign in with OAuth, or send a developer key as the header `Authorization: Bearer <your key>`. Keys are free at [platform.firmable.com](https://platform.firmable.com/sign-up). Other tools, such as ChatGPT and Cursor, are covered on the [Firmable MCP page](https://developer.firmable.ai/products/mcp#setup).
+
+   The skills do nothing useful until the MCP is connected. Claude and developer tools need an MCP URL and Client ID. Setup guides:
+
+   - [Claude](https://docs.firmable.com/mcp/claude)
+   - [Developer tools](https://docs.firmable.com/mcp/developer-tools) (Cursor, Claude Code, Windsurf, Codex)
+   - [Where to find the MCP URL and Client ID](https://docs.firmable.com/mcp/credentials)
+
 2. **Add the marketplace in Claude Code.** For any other tool, skip to [Use the skills in other tools](#use-the-skills-in-other-tools).
 
    ```
@@ -104,14 +112,14 @@ Find and reach the right accounts and people: lookalikes, ABM lists, hiring sign
 
 | Skill | What it does | Marketplace page |
 | --- | --- | --- |
-| [ABM Lookalike Targeting](plugins/firmable-prospecting/skills/abm-lookalike-targeting/SKILL.md) | Build a tiered ABM target list from your best customers. Takes the top closed-won accounts and expands each into lookalike companies. | [View](https://developer.firmable.ai/marketplace/account-research) |
+| [ABM Lookalike Targeting](plugins/firmable-prospecting/skills/abm-lookalike-targeting/SKILL.md) | Build a tiered ABM target list from your best customers. Takes the top closed-won accounts and expands each into lookalike companies. | [View](https://developer.firmable.ai/marketplace/abm-lookalike-targeting) |
 | [Build Prospecting List](plugins/firmable-prospecting/skills/build-prospecting-list/SKILL.md) | Build and save a targeted account list from Firmable's database by industry, size, location and more. | [View](https://developer.firmable.ai/marketplace/build-prospecting-list) |
 | [Find Lookalike Accounts](plugins/firmable-prospecting/skills/find-lookalike-accounts/SKILL.md) | Find more companies like a strong customer or recent win, using Firmable's similarity engine. | [View](https://developer.firmable.ai/marketplace/find-lookalike-accounts) |
 | [Hiring-Based Sales Motion](plugins/firmable-prospecting/skills/hiring-based-sales-motion/SKILL.md) | Find companies hiring for roles that signal they need what you sell, an active buying motion without waiting for signal agents. | [View](https://developer.firmable.ai/marketplace/hiring-based-sales-motion) |
 | [Low-Hanging Fruit Finder](plugins/firmable-prospecting/skills/low-hanging-fruit-finder/SKILL.md) | Pick the easiest, highest-fit wins to work first, from a list or a segment. | [View](https://developer.firmable.ai/marketplace/low-hanging-fruit-finder) |
 | [Recommend Contacts](plugins/firmable-prospecting/skills/recommend-contacts/SKILL.md) | Get a shortlist of the right people to contact at an account, by seniority and department, matched to what you sell. | [View](https://developer.firmable.ai/marketplace/recommend-contacts) |
 | [Persona Coverage Audit](plugins/firmable-prospecting/skills/persona-coverage-audit/SKILL.md) | Builds an accounts-by-personas coverage matrix so gaps are obvious at a glance instead of buried in a spreadsheet. | [View](https://developer.firmable.ai/marketplace/persona-coverage-audit) |
-| [Personalized Outreach Draft](plugins/firmable-prospecting/skills/personalized-outreach/SKILL.md) | Draft a personalized first-touch message grounded in real company and contact context. | [View](https://developer.firmable.ai/marketplace/personalised-outreach) |
+| [Personalized Outreach Draft](plugins/firmable-prospecting/skills/personalized-outreach/SKILL.md) | Draft a personalized first-touch message grounded in real company and contact context. | [View](https://developer.firmable.ai/marketplace/personalized-outreach) |
 
 ### `firmable-crm-hygiene`
 
@@ -157,18 +165,23 @@ Credit prices are on the [Firmable credits page](https://docs.firmable.com/devel
 
 ```text
 gtm-skills/
+├── .github/
+│   └── workflows/
+│       └── validate.yml           CI: runs scripts/validate.mjs on pull requests and pushes to main
 ├── .claude-plugin/
 │   └── marketplace.json           marketplace manifest: firmable-gtm-skills and its four plugins
 ├── plugins/
 │   └── <plugin>/
 │       ├── .claude-plugin/
-│       │   └── plugin.json        plugin name, version and description
+│       │   └── plugin.json        plugin name, version, description, homepage, repository and license
 │       └── skills/<skill>/
 │           └── SKILL.md           frontmatter (name, description) and the workflow
 ├── scripts/
 │   ├── build-from-site.mjs        regenerates plugins, marketplace.json and this README
-│   └── readme.template.md         the README text, with placeholders for the generated tables
+│   ├── readme.template.md         the README text, with placeholders for the generated tables
+│   └── validate.mjs               checks that layout, manifests, skills and the README table agree
 ├── assets/banner.png              README banner
+├── CONTRIBUTING.md                what is generated and where to change it
 ├── LICENSE                        MIT license
 └── README.md                      generated, do not edit by hand
 ```
@@ -181,7 +194,11 @@ The skill text is generated from `content/marketplace/items` in [Firmable/firmab
 node scripts/build-from-site.mjs <firmable-developer>/content/marketplace/items .
 ```
 
-The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md`. It stops if a skill is missing from a plugin group or the total is not 22. To change the README wording, edit `scripts/readme.template.md`, not `README.md`.
+The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md`. It stops if a skill is missing from a plugin group or a group names a skill that is not in the items directory. To change the README wording, edit `scripts/readme.template.md`, not `README.md`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for which files are generated, where to propose a change to a skill, and what belongs in this repo.
 
 ## Links
 
