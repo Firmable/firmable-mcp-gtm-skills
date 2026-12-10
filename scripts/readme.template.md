@@ -111,17 +111,21 @@ Credit prices are on the [Firmable credits page](https://docs.firmable.com/devel
 
 ```text
 gtm-skills/
+├── .github/
+│   └── workflows/
+│       └── validate.yml           CI: runs scripts/validate.mjs on pull requests and pushes to main
 ├── .claude-plugin/
 │   └── marketplace.json           marketplace manifest: firmable-gtm-skills and its four plugins
 ├── plugins/
 │   └── <plugin>/
 │       ├── .claude-plugin/
-│       │   └── plugin.json        plugin name, version and description
+│       │   └── plugin.json        plugin name, version, description, homepage, repository and license
 │       └── skills/<skill>/
 │           └── SKILL.md           frontmatter (name, description) and the workflow
 ├── scripts/
 │   ├── build-from-site.mjs        regenerates plugins, marketplace.json and this README
-│   └── readme.template.md         the README text, with placeholders for the generated tables
+│   ├── readme.template.md         the README text, with placeholders for the generated tables
+│   └── validate.mjs               checks that layout, manifests, skills and the README table agree
 ├── assets/banner.png              README banner
 ├── CONTRIBUTING.md                what is generated and where to change it
 ├── LICENSE                        MIT license
