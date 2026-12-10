@@ -16,6 +16,8 @@ These are overwritten on every regeneration. A pull request that edits them dire
 Edit these directly in a pull request.
 
 - Everything in `scripts/`, including `scripts/readme.template.md`
+- Everything in `.github/`, such as the CI workflows
+- Everything in `assets/`, such as the README banner
 - `LICENSE`
 - This file
 
