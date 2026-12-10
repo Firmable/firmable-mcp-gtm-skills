@@ -24,7 +24,7 @@ const groups = {
   },
   "firmable-prospecting": {
     description: "Find and reach the right accounts and people: lookalikes, ABM lists, hiring signals, contact recommendations and personalised outreach.",
-    slugs: ["account-research", "build-prospecting-list", "find-lookalike-accounts", "hiring-based-sales-motion", "low-hanging-fruit-finder", "recommend-contacts", "persona-coverage-audit", "personalised-outreach"],
+    slugs: ["abm-lookalike-targeting", "build-prospecting-list", "find-lookalike-accounts", "hiring-based-sales-motion", "low-hanging-fruit-finder", "recommend-contacts", "persona-coverage-audit", "personalized-outreach"],
   },
   "firmable-crm-hygiene": {
     description: "Get Firmable lists CRM-ready: find gaps, check readiness and prepare a clean push.",
@@ -34,13 +34,6 @@ const groups = {
     description: "Size markets, map territory white space, track ICP drift and understand Firmable signal agents.",
     slugs: ["tam-market-sizer", "territory-white-space", "icp-drift-detector", "signal-agent-explainer"],
   },
-};
-
-// Upstream item slugs that differ from the public marketplace page slug. The upstream
-// slug stays the lookup key in the groups below; only the README link uses the public one.
-const publicSlugs = {
-  "account-research": "abm-lookalike-targeting",
-  "personalised-outreach": "personalized-outreach",
 };
 
 const yamlQuote = (s) => JSON.stringify(s); // a JSON string is a valid double-quoted YAML scalar
@@ -102,7 +95,7 @@ for (const [plugin, g] of Object.entries(groups)) {
     const sdir = path.join(pdir, "skills", name);
     fs.mkdirSync(sdir, { recursive: true });
     fs.writeFileSync(path.join(sdir, "SKILL.md"), skill);
-    pluginRows.push(`| [${item.name}](plugins/${plugin}/skills/${name}/SKILL.md) | ${item.summary} | [View](https://developer.firmable.ai/marketplace/${publicSlugs[slug] ?? slug}) |`);
+    pluginRows.push(`| [${item.name}](plugins/${plugin}/skills/${name}/SKILL.md) | ${item.summary} | [View](https://developer.firmable.ai/marketplace/${slug}) |`);
   }
   readmeSections.push(
     `### \`${plugin}\`\n\n${g.description}\n\n| Skill | What it does | Marketplace page |\n| --- | --- | --- |\n${pluginRows.join("\n")}`,
