@@ -4,5 +4,11 @@
   "description": "Size markets, map territory white space, track ICP drift and understand Firmable signal agents.",
   "author": {
     "name": "Firmable"
-  }
+  },
+  "keywords": [
+    "market sizing",
+    "territory white space",
+    "ICP drift",
+    "signal agents"
+  ]
 }

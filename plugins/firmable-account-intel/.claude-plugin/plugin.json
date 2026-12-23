@@ -4,5 +4,13 @@
   "description": "Research, brief and expand accounts with Firmable data: briefs, meeting prep, tech stacks, buying committees, expansion signals and job changes.",
   "author": {
     "name": "Firmable"
-  }
+  },
+  "keywords": [
+    "account brief",
+    "meeting prep",
+    "tech stack",
+    "buying committee",
+    "expansion signals",
+    "job changes"
+  ]
 }
