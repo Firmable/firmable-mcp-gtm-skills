@@ -1,0 +1,18 @@
+{
+  "source": "https://developer.firmable.ai/agents.md",
+  "checked": "2026-12-23",
+  "tools": {
+    "filter_search": { "status": "confirmed" },
+    "ai_search": { "status": "confirmed" },
+    "get_company": { "status": "confirmed" },
+    "get_person": { "status": "confirmed" },
+    "make_decision": { "status": "confirmed" },
+    "list_decision_tools": { "status": "confirmed" },
+    "get_tech_intel": { "status": "confirmed" },
+    "bulk_get_tech_intel": { "status": "confirmed" },
+    "get_ai_adoption": { "status": "confirmed" },
+    "bulk_get_companies": { "status": "unconfirmed" },
+    "bulk_get_people": { "status": "unconfirmed" },
+    "find_similar_companies": { "status": "unconfirmed" }
+  }
+}
