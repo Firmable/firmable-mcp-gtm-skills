@@ -68,7 +68,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          hits=$(git diff --name-only "$BASE" "$HEAD" | grep -E '^\.github/|^scripts/|(^|/)plugin\.json$|(^|/)marketplace\.json$' || true)
+          hits=$(git diff --name-only "$BASE" "$HEAD" | grep -E '^\.github/|^scripts/|^SECURITY\.md$|(^|/)plugin\.json$|(^|/)marketplace\.json$' || true)
           if [ -n "$hits" ]; then
             echo "::warning::This PR changes sensitive files. A second maintainer should review it."
             { echo "### Sensitive files changed"; echo; echo "$hits" | sed 's/^/- `/; s/$/`/'; } >> "$GITHUB_STEP_SUMMARY"
