@@ -90,7 +90,7 @@ fs.writeFileSync(path.join(repoDir, ".claude-plugin", "marketplace.json"), JSON.
 
 const template = fs.readFileSync(new URL("./readme.template.md", import.meta.url), "utf8");
 const readme = template
-  .replaceAll("{{SKILL_COUNT}}", String(grouped.length))
+  .replace(/\{\{SKILL_COUNT\}\}/g, String(grouped.length))
   .replace("{{INSTALL_COMMANDS}}", () => Object.keys(groups).map((p) => `/plugin install ${p}@firmable-gtm-skills`).join("\n"))
   .replace("{{PLUGIN_ROWS}}", () => Object.entries(groups).map(([p, g]) => `| \`${p}\` | ${g.slugs.length} | ${g.description} |`).join("\n"))
   .replace("{{SKILL_SECTIONS}}", () => readmeSections.join("\n\n"));
