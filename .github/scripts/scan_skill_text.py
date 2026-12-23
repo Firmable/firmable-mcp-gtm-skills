@@ -51,23 +51,27 @@ def invisible_chars(line):
 def main():
     errors = warnings = 0
     for path in tracked_files():
-        with open(path, encoding="utf-8", errors="replace") as f:
-            for lineno, line in enumerate(f, 1):
-                found = invisible_chars(line)
-                if found:
-                    errors += 1
-                    print(f"::error file={path},line={lineno}::Invisible Unicode characters: {', '.join(found)}")
-                if path.endswith(".md") and HTML_COMMENT.search(line):
-                    errors += 1
-                    print(f"::error file={path},line={lineno}::HTML comment in Markdown. Agents read it; reviewers may not see it rendered.")
-                for host in URL.findall(line):
-                    if not host_allowed(host):
+        try:
+            with open(path, encoding="utf-8", errors="strict") as f:
+                for lineno, line in enumerate(f, 1):
+                    found = invisible_chars(line)
+                    if found:
                         errors += 1
-                        print(f"::error file={path},line={lineno}::Host not on allowlist: {host}")
-                match = SUSPICIOUS.search(line)
-                if match:
-                    warnings += 1
-                    print(f"::warning file={path},line={lineno}::Instruction-like phrase, read closely: {match.group(0)!r}")
+                        print(f"::error file={path},line={lineno}::Invisible Unicode characters: {', '.join(found)}")
+                    if path.endswith(".md") and HTML_COMMENT.search(line):
+                        errors += 1
+                        print(f"::error file={path},line={lineno}::HTML comment in Markdown. Agents read it; reviewers may not see it rendered.")
+                    for host in URL.findall(line):
+                        if not host_allowed(host):
+                            errors += 1
+                            print(f"::error file={path},line={lineno}::Host not on allowlist: {host}")
+                    match = SUSPICIOUS.search(line)
+                    if match:
+                        warnings += 1
+                        print(f"::warning file={path},line={lineno}::Instruction-like phrase, read closely: {match.group(0)!r}")
+        except UnicodeDecodeError:
+            errors += 1
+            print(f"::error file={path}::File is not valid UTF-8")
     print(f"{errors} error(s), {warnings} warning(s).")
     if errors:
         print("If a host is needed, add it to ALLOWED_HOSTS in .github/scripts/scan_skill_text.py.")
