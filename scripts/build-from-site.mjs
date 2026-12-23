@@ -8,18 +8,26 @@ const [itemsDir, repoDir] = process.argv.slice(2);
 const groups = {
   "firmable-account-intel": {
     description: "Research, brief and expand accounts with Firmable data: briefs, meeting prep, tech stacks, buying committees, expansion signals and job changes.",
+    category: "account-intelligence",
+    tags: ["account brief", "meeting prep", "tech stack", "buying committee", "expansion signals", "job changes"],
     slugs: ["account-brief", "meeting-prep-brief", "tech-stack-snapshot", "buying-committee-mapper", "account-expansion-mapper", "account-expansion-signals", "account-job-change-check"],
   },
   "firmable-prospecting": {
     description: "Find and reach the right accounts and people: lookalikes, ABM lists, hiring signals, contact recommendations and personalised outreach.",
+    category: "prospecting",
+    tags: ["prospecting list", "lookalike accounts", "ABM", "hiring signals", "contact recommendations", "personalized outreach"],
     slugs: ["account-research", "build-prospecting-list", "find-lookalike-accounts", "hiring-based-sales-motion", "low-hanging-fruit-finder", "recommend-contacts", "persona-coverage-audit", "personalised-outreach"],
   },
   "firmable-crm-hygiene": {
     description: "Get Firmable lists CRM-ready: find gaps, check readiness and prepare a clean push.",
+    category: "crm-hygiene",
+    tags: ["CRM readiness", "CRM push", "data gaps", "email and phone"],
     slugs: ["crm-gap-finder", "list-to-crm-readiness", "crm-push-prep"],
   },
   "firmable-market-planning": {
     description: "Size markets, map territory white space, track ICP drift and understand Firmable signal agents.",
+    category: "market-planning",
+    tags: ["market sizing", "territory white space", "ICP drift", "signal agents"],
     slugs: ["tam-market-sizer", "territory-white-space", "icp-drift-detector", "signal-agent-explainer"],
   },
 };
@@ -56,9 +64,9 @@ for (const [plugin, g] of Object.entries(groups)) {
   fs.mkdirSync(path.join(pdir, ".claude-plugin"), { recursive: true });
   fs.writeFileSync(
     path.join(pdir, ".claude-plugin", "plugin.json"),
-    JSON.stringify({ name: plugin, version: "1.0.0", description: g.description, author: { name: "Firmable" } }, null, 2) + "\n",
+    JSON.stringify({ name: plugin, version: "1.0.0", description: g.description, author: { name: "Firmable" }, keywords: g.tags }, null, 2) + "\n",
   );
-  marketplace.plugins.push({ name: plugin, source: `./plugins/${plugin}`, description: g.description });
+  marketplace.plugins.push({ name: plugin, source: `./plugins/${plugin}`, description: g.description, category: g.category, tags: g.tags });
 
   const pluginRows = [];
   for (const slug of g.slugs) {

@@ -10,22 +10,54 @@
     {
       "name": "firmable-account-intel",
       "source": "./plugins/firmable-account-intel",
-      "description": "Research, brief and expand accounts with Firmable data: briefs, meeting prep, tech stacks, buying committees, expansion signals and job changes."
+      "description": "Research, brief and expand accounts with Firmable data: briefs, meeting prep, tech stacks, buying committees, expansion signals and job changes.",
+      "category": "account-intelligence",
+      "tags": [
+        "account brief",
+        "meeting prep",
+        "tech stack",
+        "buying committee",
+        "expansion signals",
+        "job changes"
+      ]
     },
     {
       "name": "firmable-prospecting",
       "source": "./plugins/firmable-prospecting",
-      "description": "Find and reach the right accounts and people: lookalikes, ABM lists, hiring signals, contact recommendations and personalised outreach."
+      "description": "Find and reach the right accounts and people: lookalikes, ABM lists, hiring signals, contact recommendations and personalised outreach.",
+      "category": "prospecting",
+      "tags": [
+        "prospecting list",
+        "lookalike accounts",
+        "ABM",
+        "hiring signals",
+        "contact recommendations",
+        "personalized outreach"
+      ]
     },
     {
       "name": "firmable-crm-hygiene",
       "source": "./plugins/firmable-crm-hygiene",
-      "description": "Get Firmable lists CRM-ready: find gaps, check readiness and prepare a clean push."
+      "description": "Get Firmable lists CRM-ready: find gaps, check readiness and prepare a clean push.",
+      "category": "crm-hygiene",
+      "tags": [
+        "CRM readiness",
+        "CRM push",
+        "data gaps",
+        "email and phone"
+      ]
     },
     {
       "name": "firmable-market-planning",
       "source": "./plugins/firmable-market-planning",
-      "description": "Size markets, map territory white space, track ICP drift and understand Firmable signal agents."
+      "description": "Size markets, map territory white space, track ICP drift and understand Firmable signal agents.",
+      "category": "market-planning",
+      "tags": [
+        "market sizing",
+        "territory white space",
+        "ICP drift",
+        "signal agents"
+      ]
     }
   ]
 }
