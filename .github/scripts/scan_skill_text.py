@@ -4,6 +4,7 @@ Fails on invisible Unicode, HTML comments in Markdown, and URL hosts outside
 the allowlist. Warns on instruction-like phrases so a maintainer reads them closely.
 """
 
+import os
 import re
 import subprocess
 import sys
@@ -31,9 +32,27 @@ SUSPICIOUS = re.compile(
 )
 
 
-def tracked_files():
+def repo_root():
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        detail = getattr(exc, "stderr", "") or str(exc)
+        raise RuntimeError(f"Could not locate git repository root: {detail.strip()}") from exc
+    return out
+
+
+def tracked_files(root):
     out = subprocess.run(
-        ["git", "ls-files", "--", *TEXT_GLOBS], check=True, capture_output=True, text=True
+        ["git", "ls-files", "--", *TEXT_GLOBS],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
     ).stdout
     return [line for line in out.splitlines() if line and not line.startswith(".github/")]
 
@@ -49,9 +68,14 @@ def invisible_chars(line):
 
 
 def main():
+    try:
+        root = repo_root()
+    except RuntimeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     errors = warnings = 0
-    for path in tracked_files():
-        with open(path, encoding="utf-8", errors="replace") as f:
+    for path in tracked_files(root):
+        with open(os.path.join(root, path), encoding="utf-8", errors="replace") as f:
             for lineno, line in enumerate(f, 1):
                 found = invisible_chars(line)
                 if found:
