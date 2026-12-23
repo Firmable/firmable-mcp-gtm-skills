@@ -15,8 +15,8 @@ ALLOWED_HOSTS = {"github.com", "firmable.com", "firmable.ai"}
 # Firmable controls these domains and every subdomain.
 ALLOWED_SUFFIXES = (".firmable.com", ".firmable.ai")
 
-# Skip an optional "userinfo@" prefix: clients connect to the host after the "@".
-URL = re.compile(r"https?://(?:[^\s/?#@]*@)?([A-Za-z0-9.\-]+)")
+# Skip an optional "userinfo@" prefix: clients connect to the host after the last "@".
+URL = re.compile(r"https?://(?:[^\s/?#]*@)?([A-Za-z0-9.\-]+)")
 HTML_COMMENT = re.compile(r"<!--")
 
 # Phrases that often signal injected instructions. Warn only: real skills can use some of these.
