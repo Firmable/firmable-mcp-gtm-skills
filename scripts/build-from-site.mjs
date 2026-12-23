@@ -78,7 +78,7 @@ for (const [plugin, g] of Object.entries(groups)) {
     const sdir = path.join(pdir, "skills", name);
     fs.mkdirSync(sdir, { recursive: true });
     fs.writeFileSync(path.join(sdir, "SKILL.md"), skill);
-    pluginRows.push(`| [${item.name}](plugins/${plugin}/skills/${name}/SKILL.md) | ${item.summary} | [View](https://developer.firmable.ai/marketplace/${slug}) |`);
+    pluginRows.push(`| [${item.name}](plugins/${plugin}/skills/${name}/SKILL.md) | ${item.summary} | [View ${item.name}](https://developer.firmable.ai/marketplace/${slug}) |`);
   }
   readmeSections.push(
     `### \`${plugin}\`\n\n${g.description}\n\n| Skill | What it does | Marketplace page |\n| --- | --- | --- |\n${pluginRows.join("\n")}`,
