@@ -4,6 +4,7 @@
 
 - [ ] No API key, personal data or private customer data in skills, scripts or docs
 - [ ] Generated files were changed through their source, not edited by hand
+- [ ] `python3 -I .github/scripts/scan_skill_text.py` passes locally with 0 errors
 
 ## Maintainer review (Firmable only)
 
