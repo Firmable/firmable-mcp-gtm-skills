@@ -63,16 +63,17 @@ for (const [plugin, g] of Object.entries(groups)) {
   const pluginRows = [];
   for (const slug of g.slugs) {
     const item = items[slug];
-    const m = item.definition.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    const m = item.definition.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
     if (!m) throw new Error(`no frontmatter: ${slug}`);
-    const fm = Object.fromEntries(
-      m[1].split("\n").map((l) => {
-        const i = l.indexOf(":");
-        return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
-      }),
-    );
+    const entries = m[1].split("\n").filter((l) => l.trim() !== "").map((l) => {
+      const i = l.indexOf(":");
+      if (i <= 0) throw new Error(`bad frontmatter line in ${slug}: ${l}`);
+      return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
+    });
+    const fm = Object.fromEntries(entries);
     const name = fm.name;
-    if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`bad name ${name}`);
+    if (typeof name !== "string" || !/^[a-z0-9-]+$/.test(name)) throw new Error(`bad name in ${slug}: ${name}`);
+    if (typeof fm.description !== "string" || fm.description.trim() === "") throw new Error(`missing description in ${slug}`);
     const body = m[2].replace(/^\n+/, "");
     const skill = `---\nname: ${name}\ndescription: ${yamlQuote(fm.description)}\n---\n\n${body.trimEnd()}\n`;
     const sdir = path.join(pdir, "skills", name);
