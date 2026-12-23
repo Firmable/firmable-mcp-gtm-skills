@@ -1,4 +1,4 @@
-// Builds the Firmable/gtm-skills marketplace from the developer site's marketplace items.
+// Builds the Firmable/firmable-mcp-gtm-skills marketplace from the developer site's marketplace items.
 // Usage, from this repo: node scripts/build-from-site.mjs <firmable-developer>/content/marketplace/items .
 import fs from "node:fs";
 import path from "node:path";

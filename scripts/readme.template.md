@@ -27,7 +27,7 @@ The {{SKILL_COUNT}} GTM skills published on the [Firmable developer marketplace]
 2. **Add the marketplace in Claude Code.** For any other tool, skip to [Use the skills in other tools](#use-the-skills-in-other-tools).
 
    ```
-   /plugin marketplace add Firmable/gtm-skills
+   /plugin marketplace add Firmable/firmable-mcp-gtm-skills
    ```
 
 3. **Install a plugin and ask.**
@@ -92,7 +92,7 @@ Most skills only read Firmable data and answer in chat. These are the ones that 
 | Saves a Firmable list | Build Prospecting List (after you confirm the name), ABM Lookalike Targeting. Find Lookalike Accounts and Hiring-Based Sales Motion offer to save. |
 | Writes to your CRM | CRM Push Prep, only after you confirm the list name and the action. It previews first and never charges on a preview. |
 
-Credit prices are on the [Firmable credits page](https://docs.firmable.com/developer/credits.md).
+Credit prices are on the [Firmable credits page](https://docs.firmable.com/developer/credits).
 
 ## Use the skills in other tools
 
@@ -121,7 +121,9 @@ gtm-skills/
 
 ## Keeping the repo in sync
 
-The skill text is generated from `content/marketplace/items` in [Firmable/firmable-developer](https://github.com/Firmable/firmable-developer). Change a skill there first, then regenerate here, so the site and this repo stay the same.
+The skill text comes from `content/marketplace/items` in the private [Firmable/firmable-developer](https://github.com/Firmable/firmable-developer) repository. Only Firmable staff can access that source and regenerate these files. Change a skill there first, then regenerate here to keep the site and this repo in sync.
+
+The generator requires Node.js 15 or later.
 
 ```bash
 node scripts/build-from-site.mjs <firmable-developer>/content/marketplace/items .
@@ -133,7 +135,7 @@ The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md
 
 - [Firmable developer marketplace](https://developer.firmable.ai/marketplace)
 - [Firmable MCP](https://developer.firmable.ai/products/mcp)
-- [Firmable credits](https://docs.firmable.com/developer/credits.md)
+- [Firmable credits](https://docs.firmable.com/developer/credits)
 
 ## License
 
