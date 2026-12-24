@@ -17,6 +17,9 @@ ALLOWED_SUFFIXES = (".firmable.com", ".firmable.ai")
 
 # Skip an optional "userinfo@" prefix: clients connect to the host after the last "@".
 URL = re.compile(r"https?://(?:[^\s/?#]*@)?([A-Za-z0-9.\-]+)")
+# A backslash before the path: browsers and Node read it as "/", Python's urlsplit
+# does not, so parsers disagree about the host. Fail rather than pick one reading.
+BACKSLASH_AUTHORITY = re.compile(r"https?://[^\s/?#]*\\")
 HTML_COMMENT = re.compile(r"<!--")
 
 # Phrases that often signal injected instructions. Warn only: real skills can use some of these.
@@ -61,6 +64,9 @@ def main():
                 if path.endswith(".md") and HTML_COMMENT.search(line):
                     errors += 1
                     print(f"::error file={path},line={lineno}::HTML comment in Markdown. Agents read it; reviewers may not see it rendered.")
+                if BACKSLASH_AUTHORITY.search(line):
+                    errors += 1
+                    print(f"::error file={path},line={lineno}::Backslash before the path of a URL: parsers disagree about its host.")
                 for host in URL.findall(line):
                     if not host_allowed(host):
                         errors += 1

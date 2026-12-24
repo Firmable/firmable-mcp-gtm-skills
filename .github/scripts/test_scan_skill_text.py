@@ -24,5 +24,19 @@ class UrlHostTest(unittest.TestCase):
         self.assertEqual(self.hosts("https://firmable.com/a@evil.example"), ["firmable.com"])
 
 
+class BackslashBeforePathTest(unittest.TestCase):
+    # Browsers and Node read "\\" in the authority as "/", Python's urlsplit does not,
+    # so the host is ambiguous: the scan fails on it instead of picking one reading.
+    def test_backslash_before_the_path_is_reported(self):
+        self.assertTrue(s.BACKSLASH_AUTHORITY.search(r"see https://evil.example\@firmable.com/x"))
+        self.assertTrue(s.BACKSLASH_AUTHORITY.search(r"http://firmable.com\evil.example"))
+
+    def test_backslash_after_the_path_is_not_reported(self):
+        self.assertIsNone(s.BACKSLASH_AUTHORITY.search(r"https://firmable.com/a\b"))
+        self.assertIsNone(s.BACKSLASH_AUTHORITY.search(r"https://firmable.com?q=a\b"))
+        self.assertIsNone(s.BACKSLASH_AUTHORITY.search(r"https://firmable.com#a\b"))
+        self.assertIsNone(s.BACKSLASH_AUTHORITY.search("https://github.com/Firmable/x"))
+
+
 if __name__ == "__main__":
     unittest.main()
