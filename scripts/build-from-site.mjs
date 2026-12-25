@@ -26,9 +26,18 @@ const groups = {
 
 const yamlQuote = (s) => JSON.stringify(s); // a JSON string is a valid double-quoted YAML scalar
 
+const readItem = (f) => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(itemsDir, f), "utf8"));
+  } catch (e) {
+    throw new Error(`cannot parse ${f}: ${e.message}`);
+  }
+};
+
 const items = Object.fromEntries(
   fs.readdirSync(itemsDir)
-    .map((f) => JSON.parse(fs.readFileSync(path.join(itemsDir, f), "utf8")))
+    .filter((f) => f.endsWith(".json") && fs.statSync(path.join(itemsDir, f)).isFile())
+    .map(readItem)
     .filter((j) => j.type === "Skill")
     .map((j) => [j.slug, j]),
 );
