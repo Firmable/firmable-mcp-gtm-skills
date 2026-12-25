@@ -23,6 +23,10 @@ class UrlHostTest(unittest.TestCase):
         self.assertEqual(self.hosts("https://firmable.com:443/a?b=c@d"), ["firmable.com"])
         self.assertEqual(self.hosts("https://firmable.com/a@evil.example"), ["firmable.com"])
 
+    def test_scheme_case_does_not_matter(self):
+        self.assertEqual(self.hosts("Http://firmable.com@evil.example"), ["evil.example"])
+        self.assertEqual(self.hosts("HTTPS://evil.example/x"), ["evil.example"])
+
 
 class BackslashBeforePathTest(unittest.TestCase):
     # Browsers and Node read "\\" in the authority as "/", Python's urlsplit does not,
@@ -30,6 +34,7 @@ class BackslashBeforePathTest(unittest.TestCase):
     def test_backslash_before_the_path_is_reported(self):
         self.assertTrue(s.BACKSLASH_AUTHORITY.search(r"see https://evil.example\@firmable.com/x"))
         self.assertTrue(s.BACKSLASH_AUTHORITY.search(r"http://firmable.com\evil.example"))
+        self.assertTrue(s.BACKSLASH_AUTHORITY.search(r"HTTPS://evil.example\@firmable.com/x"))
 
     def test_backslash_after_the_path_is_not_reported(self):
         self.assertIsNone(s.BACKSLASH_AUTHORITY.search(r"https://firmable.com/a\b"))
