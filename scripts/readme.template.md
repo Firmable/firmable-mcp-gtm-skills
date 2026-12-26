@@ -66,6 +66,17 @@ sequenceDiagram
     AI-->>You: Result in chat, following the workflow
 ```
 
+The same steps in text:
+
+1. You ask in plain language.
+2. The AI tool matches your request and loads the `SKILL.md`.
+3. The AI tool calls the tools the skill names.
+4. The skill names Firmable MCP tools such as `filter_search`, `find_similar_companies`, `bulk_get_companies` and `get_person`, and more.
+5. Firmable MCP returns Firmable data to the AI tool.
+6. For the four CRM skills only, the AI tool reads records in your CRM, or writes after you confirm.
+7. Your CRM returns CRM records to the AI tool.
+8. The AI tool gives you the result in chat, following the workflow.
+
 A skill holds no data and no code. `SKILL.md` has a name, a description that tells the AI tool when to use it, and a numbered workflow. The skills name Firmable MCP tools such as `filter_search`, `find_similar_companies`, `bulk_get_companies` and `get_person`.
 
 ## Plugins
