@@ -105,6 +105,7 @@ Credit prices are on the [Firmable credits page](https://docs.firmable.com/devel
 gtm-skills/
 ├── .claude-plugin/
 │   └── marketplace.json           marketplace manifest: firmable-gtm-skills and its four plugins
+├── .github/                        issue and pull request templates
 ├── plugins/
 │   └── <plugin>/
 │       ├── .claude-plugin/
@@ -116,6 +117,7 @@ gtm-skills/
 │   └── readme.template.md         the README text, with placeholders for the generated tables
 ├── assets/banner.png              README banner
 ├── LICENSE                        MIT license
+├── SECURITY.md              security policy and private reporting route
 └── README.md                      generated, do not edit by hand
 ```
 
