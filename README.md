@@ -8,7 +8,7 @@ The 22 GTM skills published on the [Firmable developer marketplace](https://deve
 
 > Every skill runs on the [Firmable MCP](https://developer.firmable.ai/products/mcp), so connect it first. Four skills also need a CRM connected to your AI tool. See [What each skill touches](#what-each-skill-touches).
 
-## Table of contents
+## Table of contents for this guide
 
 - [Get started in three steps](#get-started-in-three-steps)
 - [How it works](#how-it-works)
