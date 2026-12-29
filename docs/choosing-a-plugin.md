@@ -4,10 +4,10 @@ The 22 skills are grouped into four plugins. Install only the plugins your team 
 
 ## By goal
 
-- **Account research**: start with `firmable-account-intel` for briefs, stakeholders, and buying signals.
-- **Pipeline building**: start with `firmable-prospecting` for lookalikes, list building, and CRM checks.
-- **Market and campaign work**: start with `firmable-market-and-campaign` for market sizing, segmentation, and campaign checks.
-- **Data quality**: start with `firmable-data-and-ops` for enrichment, deduplication, and CRM hygiene.
+- **Account intel** (`account-intel`, 7 skills): briefs, meeting prep, tech stack, buying committee, expansion, and job changes.
+- **Prospecting** (`prospecting`, 8 skills): lookalikes, prospecting lists, hiring signals, contacts, and outreach.
+- **Market planning** (`market-planning`, 4 skills): TAM sizing, white space, ICP drift, and signal agents.
+- **CRM hygiene** (`crm-hygiene`, 3 skills): gap finder, readiness check, and push prep.
 
 ## Combining plugins
 
