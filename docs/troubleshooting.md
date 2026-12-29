@@ -4,7 +4,7 @@ Common problems when connecting the Firmable MCP and running these skills, with 
 
 | Symptom | Likely cause | Fix | Source |
 | --- | --- | --- | --- |
-| The connector will not connect, or the tools do not appear | Wrong MCP URL, or the connector was added to a different workspace | Use `https://developer.firmable.ai/mcp` exactly, then check you are signed in to the workspace that holds your Firmable account | [Developer MCP](https://docs.firmable.com/developer/mcp) |
+| The connector will not connect, or the tools do not appear | Wrong MCP URL | Use `https://agents.firmable.com/developer/mcp` exactly | [Developer MCP](https://docs.firmable.com/developer/mcp) |
 | Authentication fails or loops back to sign in | The sign in did not finish, or a different account was used | Sign in again and finish the flow in the browser window it opens, using the same account as your Firmable workspace | [Developer MCP](https://docs.firmable.com/developer/mcp) |
 | Tools appear but calls return no data or an access error | Your account has no active plan or no credits left | Check your plan and remaining credits, then retry a small call | [Credits and pricing](https://docs.firmable.com/developer/credits) |
 | A call fails part way through a long list | Credits ran out during the run | Top up credits, then rerun only the part that did not finish. Check what already completed first so you do not pay twice | [Credits and pricing](https://docs.firmable.com/developer/credits) |
