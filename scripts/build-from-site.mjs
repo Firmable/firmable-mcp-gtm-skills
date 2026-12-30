@@ -61,6 +61,13 @@ for (const [plugin, g] of Object.entries(groups)) {
   marketplace.plugins.push({ name: plugin, source: `./plugins/${plugin}`, description: g.description });
 
   const pluginRows = [];
+  const skillNames = new Set();
+  const skillDirectories = new Set();
+  let directoryIdentityAvailable = true;
+  const directoryIdentity = (dir) => {
+    const { dev, ino } = fs.statSync(dir, { bigint: true });
+    return ino === 0n ? null : `${dev}:${ino}`;
+  };
   for (const slug of g.slugs) {
     const item = items[slug];
     const m = item.definition.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -78,7 +85,27 @@ for (const [plugin, g] of Object.entries(groups)) {
     const sdir = path.join(pdir, "skills", name);
     fs.mkdirSync(sdir, { recursive: true });
     fs.writeFileSync(path.join(sdir, "SKILL.md"), skill);
+    skillNames.add(name);
+    const identity = directoryIdentity(sdir);
+    if (identity === null) directoryIdentityAvailable = false;
+    else skillDirectories.add(identity);
     pluginRows.push(`| [${item.name}](plugins/${plugin}/skills/${name}/SKILL.md) | ${item.summary} | [View](https://developer.firmable.ai/marketplace/${slug}) |`);
+  }
+  const skillsDir = path.join(pdir, "skills");
+  // Do not follow directory symlinks when pruning generated output.
+  if (directoryIdentityAvailable &&
+      [path.join(repoDir, "plugins"), pdir, skillsDir].every((dir) => fs.lstatSync(dir).isDirectory())) {
+    for (const entry of fs.readdirSync(skillsDir, { withFileTypes: true })) {
+      if (entry.isDirectory() && !skillNames.has(entry.name)) {
+        const dir = path.join(skillsDir, entry.name);
+        // The generated name can differ in case from the actual directory
+        // entry on case-insensitive file systems. Never prune that directory.
+        const identity = directoryIdentity(dir);
+        if (identity === null || skillDirectories.has(identity)) continue;
+        fs.rmSync(dir, { recursive: true });
+        console.log(`removed stale skill plugins/${plugin}/skills/${entry.name}`);
+      }
+    }
   }
   readmeSections.push(
     `### \`${plugin}\`\n\n${g.description}\n\n| Skill | What it does | Marketplace page |\n| --- | --- | --- |\n${pluginRows.join("\n")}`,
