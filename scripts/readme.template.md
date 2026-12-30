@@ -16,9 +16,8 @@ The {{SKILL_COUNT}} GTM skills published on the [Firmable developer marketplace]
 - [Skills](#skills)
 - [What each skill touches](#what-each-skill-touches)
 - [Use the skills in other tools](#use-the-skills-in-other-tools)
-- [Repository layout](#repository-layout)
-- [Keeping the repo in sync](#keeping-the-repo-in-sync)
-- [Troubleshooting](docs/troubleshooting.md)
+- [Repository layout](#repository-layout)- [Keeping the repo in sync](#keeping-the-repo-in-sync)
+
 - [Links](#links)
 - [License](#license)
 
@@ -135,6 +134,7 @@ The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md
 - [Firmable developer marketplace](https://developer.firmable.ai/marketplace)
 - [Firmable MCP](https://developer.firmable.ai/products/mcp)
 - [Firmable credits](https://docs.firmable.com/developer/credits.md)
+-  [Troubleshooting](docs/troubleshooting.md)
 
 ## License
 
