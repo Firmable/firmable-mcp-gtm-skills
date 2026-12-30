@@ -188,6 +188,7 @@ The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md
 - [Firmable developer marketplace](https://developer.firmable.ai/marketplace)
 - [Firmable MCP](https://developer.firmable.ai/products/mcp)
 - [Firmable credits](https://docs.firmable.com/developer/credits.md)
+- [Troubleshooting](docs/troubleshooting.md)
 
 ## License
 
