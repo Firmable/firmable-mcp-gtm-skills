@@ -19,7 +19,8 @@ ALLOWED_SUFFIXES = (".firmable.com", ".firmable.ai")
 URL = re.compile(r"https?://(?:[^\s/?#]*@)?([A-Za-z0-9.\-]+)", re.IGNORECASE)
 # A backslash before the path: browsers and Node read it as "/", Python's urlsplit
 # does not, so parsers disagree about the host. Fail rather than pick one reading.
-BACKSLASH_AUTHORITY = re.compile(r"https?://[^\s/?#]*\\", re.IGNORECASE)
+# A backtick right before it is the end of a Markdown code span, not part of a host.
+BACKSLASH_AUTHORITY = re.compile(r"https?://[^\s/?#]*(?<!`)\\", re.IGNORECASE)
 HTML_COMMENT = re.compile(r"<!--")
 
 # Phrases that often signal injected instructions. Warn only: real skills can use some of these.

@@ -42,6 +42,12 @@ class BackslashBeforePathTest(unittest.TestCase):
         self.assertIsNone(s.BACKSLASH_AUTHORITY.search(r"https://firmable.com#a\b"))
         self.assertIsNone(s.BACKSLASH_AUTHORITY.search("https://github.com/Firmable/x"))
 
+    def test_code_span_directly_before_a_backslash_is_not_reported(self):
+        self.assertIsNone(s.BACKSLASH_AUTHORITY.search(r"see `https://docs.firmable.com`\ for more"))
+        # The backtick only ends the URL right before the backslash, it does not hide one.
+        self.assertTrue(s.BACKSLASH_AUTHORITY.search(r"https://u`@evil.example\@firmable.com/x"))
+        self.assertTrue(s.BACKSLASH_AUTHORITY.search(r"`https://evil.example\@firmable.com/x`"))
+
 
 if __name__ == "__main__":
     unittest.main()
